@@ -1,0 +1,49 @@
+{
+  "platform": "macOS-26.1-arm64-arm-64bit-Mach-O",
+  "cpu": "Apple M4",
+  "logical_cpus": 10,
+  "affinity": 10,
+  "cpu_quota": "not reported",
+  "python": "3.13.12",
+  "compiler": "Apple clang version 17.0.0 (clang-1700.6.4.2)",
+  "mpi": "mpiexec (Open MPI) 5.0.11",
+  "config": {
+    "sizes": [
+      100000,
+      500000,
+      2000000
+    ],
+    "weak_per_worker": 500000,
+    "workers": [
+      1,
+      2,
+      4
+    ],
+    "intervals": [
+      100,
+      1000,
+      10000,
+      100000
+    ],
+    "default_interval": 10000,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "hybrid": [
+      [
+        2,
+        2
+      ]
+    ]
+  },
+  "actual_sizes": [
+    100000,
+    500000,
+    2000000
+  ],
+  "weak_per_worker": 500000,
+  "local_only": false,
+  "quick": false
+}

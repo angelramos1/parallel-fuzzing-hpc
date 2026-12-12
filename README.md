@@ -10,10 +10,11 @@ This project compares a sequential mutation-based fuzzer with OpenMP, MPI4Py and
 - macOS (Homebrew):
 
 ```sh
-brew install libomp open-mpi
-python3 -m venv .venv
+brew install libomp open-mpi uv
+uv python install 3.13
+uv venv --managed-python --python 3.13 .venv
 source .venv/bin/activate
-python -m pip install -r requirements.txt
+uv pip install -r requirements.txt
 ```
 
 - Ubuntu/Debian:
@@ -28,21 +29,23 @@ python -m pip install -r requirements.txt
 ## Reproduce
 
 ```sh
-python run_project.py --output results
+python run_project.py --output results --repo-url https://github.com/angelramos1/parallel-fuzzing-hpc
 ```
 
-The runner builds the native library, validates the target and each architecture, runs three trials per configuration, saves raw measurements and environment details, and generates `results/Final_Report.pdf` and `HPC_Final_Results_For_Review.zip`. Set `--repo-url` to the public repository URL to include it in the report. Use `--local-only` for a sequential/OpenMP-only run (not the complete architecture comparison) or `--quick` for reduced workloads. Run without other heavy workloads. If using Open MPI and ranks are bound to individual cores, set `OMPI_MCA_hwloc_base_binding_policy=none` before running so hybrid ranks can use multiple threads. Do not run more workers than the available CPUs unless intentionally studying oversubscription.
+The runner builds the native library, validates the target and each architecture, runs three trials per configuration, saves raw measurements and environment details, and generates `results/Final_Report.pdf`. Set `--repo-url` to the public repository URL to include it in the report. Use `--local-only` for a sequential/OpenMP-only run (not the complete architecture comparison) or `--quick` for reduced workloads. Run without other heavy workloads. If using Open MPI and ranks are bound to individual cores, set `OMPI_MCA_hwloc_base_binding_policy=none` before running so hybrid ranks can use multiple threads. Do not run more workers than the available CPUs unless intentionally studying oversubscription.
 
-To regenerate a report after adding an actual terminal screenshot:
+## Archived measurements
+
+The `measurements/` directory contains the 114 original trials from an Apple M4 Mac, including `raw.json` (full coverage histories), `raw.csv` (per-trial summaries), `system.json`, `validation.txt`, and terminal screenshot evidence. The report can be regenerated from these measurements without running new benchmarks:
 
 ```sh
-python make_report.py --output results --repo-url https://github.com/OWNER/REPOSITORY --screenshot /path/to/terminal.png
+python make_report.py --output measurements --repo-url https://github.com/angelramos1/parallel-fuzzing-hpc --screenshot measurements/terminal_excerpt.png
 ```
 
 ## Implementation
 
 - `fuzz.c`: deterministic toy target, reference oracle, worker-local mutation, corpus, coverage and duplicate tracking, OpenMP execution.
-- `campaign.py`: executes and merges worker states; MPI mode uses `allgather` for coverage/corpus exchange and a final rank reduction for counts and exact distinct inputs.
+- `campaign.py`: executes and merges worker states; MPI mode uses `allgather` for coverage/corpus exchange and a final rank reduction for counts and bitmap gathering for exact distinct inputs.
 - `test_project.py`: target/oracle and merge tests.
 - `validate_local_replay.py`: additional local deterministic-replay check (after building the library).
 - `config.json`: input counts, worker counts, seeds and synchronization intervals.

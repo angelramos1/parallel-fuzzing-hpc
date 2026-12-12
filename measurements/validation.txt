@@ -1,0 +1,52 @@
+test_merge (__main__.Tests.test_merge) ... ok
+test_oracle_and_defects (__main__.Tests.test_oracle_and_defects) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.319s
+
+OK
+
+PASS: Sequential 1x1: exact input count, deterministic replay, all 40 coverage points and 4 seeded defects
+PASS: OpenMP 1x2: exact input count, deterministic replay, all 40 coverage points and 4 seeded defects
+PASS: OpenMP 1x4: exact input count, deterministic replay, all 40 coverage points and 4 seeded defects
+PASS: MPI 2x1: exact input count, deterministic replay, all 40 coverage points and 4 seeded defects
+PASS: MPI 4x1: exact input count, deterministic replay, all 40 coverage points and 4 seeded defects
+PASS: Hybrid 2x2: exact input count, deterministic replay, all 40 coverage points and 4 seeded defects
+Benchmark: Sequential 1x1, N=100000, interval=10000: 3 trials complete
+Benchmark: OpenMP 1x2, N=100000, interval=10000: 3 trials complete
+Benchmark: OpenMP 1x4, N=100000, interval=10000: 3 trials complete
+Benchmark: MPI 2x1, N=100000, interval=10000: 3 trials complete
+Benchmark: Hybrid 2x2, N=100000, interval=10000: 3 trials complete
+Benchmark: MPI 4x1, N=100000, interval=10000: 3 trials complete
+Benchmark: Sequential 1x1, N=500000, interval=100: 3 trials complete
+Benchmark: Sequential 1x1, N=500000, interval=1000: 3 trials complete
+Benchmark: Sequential 1x1, N=500000, interval=10000: 3 trials complete
+Benchmark: Sequential 1x1, N=500000, interval=100000: 3 trials complete
+Benchmark: OpenMP 1x2, N=500000, interval=100: 3 trials complete
+Benchmark: OpenMP 1x2, N=500000, interval=1000: 3 trials complete
+Benchmark: OpenMP 1x2, N=500000, interval=10000: 3 trials complete
+Benchmark: OpenMP 1x2, N=500000, interval=100000: 3 trials complete
+Benchmark: OpenMP 1x4, N=500000, interval=100: 3 trials complete
+Benchmark: OpenMP 1x4, N=500000, interval=1000: 3 trials complete
+Benchmark: OpenMP 1x4, N=500000, interval=10000: 3 trials complete
+Benchmark: OpenMP 1x4, N=500000, interval=100000: 3 trials complete
+Benchmark: MPI 2x1, N=500000, interval=100: 3 trials complete
+Benchmark: MPI 2x1, N=500000, interval=1000: 3 trials complete
+Benchmark: MPI 2x1, N=500000, interval=10000: 3 trials complete
+Benchmark: MPI 2x1, N=500000, interval=100000: 3 trials complete
+Benchmark: Hybrid 2x2, N=500000, interval=100: 3 trials complete
+Benchmark: Hybrid 2x2, N=500000, interval=1000: 3 trials complete
+Benchmark: Hybrid 2x2, N=500000, interval=10000: 3 trials complete
+Benchmark: Hybrid 2x2, N=500000, interval=100000: 3 trials complete
+Benchmark: MPI 4x1, N=500000, interval=100: 3 trials complete
+Benchmark: MPI 4x1, N=500000, interval=1000: 3 trials complete
+Benchmark: MPI 4x1, N=500000, interval=10000: 3 trials complete
+Benchmark: MPI 4x1, N=500000, interval=100000: 3 trials complete
+Benchmark: OpenMP 1x2, N=1000000, interval=10000: 3 trials complete
+Benchmark: MPI 2x1, N=1000000, interval=10000: 3 trials complete
+Benchmark: Sequential 1x1, N=2000000, interval=10000: 3 trials complete
+Benchmark: OpenMP 1x2, N=2000000, interval=10000: 3 trials complete
+Benchmark: OpenMP 1x4, N=2000000, interval=10000: 3 trials complete
+Benchmark: MPI 2x1, N=2000000, interval=10000: 3 trials complete
+Benchmark: Hybrid 2x2, N=2000000, interval=10000: 3 trials complete
+Benchmark: MPI 4x1, N=2000000, interval=10000: 3 trials complete

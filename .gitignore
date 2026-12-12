@@ -3,3 +3,7 @@ __pycache__/
 libfuzz.so
 .DS_Store
 HPC_Final_Results_For_Review.zip
+results/
+measurements/Final_Report.pdf
+measurements/*.png
+!measurements/terminal_excerpt.png
