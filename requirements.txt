@@ -1,0 +1,3 @@
+mpi4py>=4,<5
+matplotlib>=3.8
+reportlab>=4

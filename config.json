@@ -1,0 +1,1 @@
+{"sizes": [100000, 500000, 2000000], "weak_per_worker": 500000, "workers": [1, 2, 4], "intervals": [100, 1000, 10000, 100000], "default_interval": 10000, "seeds": [42, 43, 44], "hybrid": [[2, 2]]}
