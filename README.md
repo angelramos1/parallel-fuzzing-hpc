@@ -1,6 +1,6 @@
 # Parallel Fuzzing-Oriented Program Input Generation
 
-CIIC 5019 — High-Performance Computing
+CIIC 5019 - High-Performance Computing
 
 This project compares a sequential mutation-based fuzzer with OpenMP, MPI4Py and a hybrid implementation on a synthetic shopping-basket pricing function. The target is self-contained; no external systems, credentials, or datasets are used. The four seeded defects are harmless pricing errors. All experiments use the same native C target and mutation engine.
 
