@@ -43,7 +43,7 @@ def main():
     cap=ParagraphStyle('cap',parent=body,fontName='Times-Italic',fontSize=9,leading=10.5,alignment=TA_CENTER,spaceAfter=8)
     small=ParagraphStyle('small',parent=body,fontSize=9,leading=11,spaceAfter=5)
     abstract=ParagraphStyle('abstract',parent=body,fontName='Times-Bold',fontSize=9.7,leading=11.7,spaceAfter=12)
-    doc=BaseDocTemplate(str(d/'Final_Report.pdf'),pagesize=letter,title='Parallel Fuzzing-Oriented Program Input Generation',author='Angel Ramos')
+    doc=BaseDocTemplate(str(d/'Final_Report.pdf'),pagesize=letter,title='Parallel Fuzzing-Oriented Program Input Generation',author='Angel L Ramos Rodríguez')
     def frames(top):return [Frame(left+i*(cw+gutter),43,cw,H-top-43,leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0,id=str(i)) for i in range(2)]
     def page(canvas,doc):
         canvas.setFont('Times-Roman',9);canvas.drawCentredString(W/2,25,str(doc.page))
@@ -55,8 +55,21 @@ def main():
             canvas.setFont('Times-Italic',9);canvas.drawCentredString(W/2,43,'Figure 6: Terminal output showing validation and benchmark completion (excerpt).')
         if doc.page==1:
             canvas.setFont('Times-Bold',17);canvas.drawCentredString(W/2,H-52,'Parallel Fuzzing-Oriented Program Input Generation')
-            canvas.setFont('Times-Roman',11);canvas.drawCentredString(W/2,H-80,'Angel Ramos');canvas.drawCentredString(W/2,H-94,'Computer Science and Engineering Department');canvas.drawCentredString(W/2,H-108,'University of Puerto Rico');canvas.drawCentredString(W/2,H-122,'Mayaguez, Puerto Rico, USA')
-    doc.addPageTemplates([PageTemplate(id='first',frames=frames(150),onPage=page,autoNextPageTemplate='other'),PageTemplate(id='other',frames=frames(43),onPage=page)])
+            canvas.setFont('Times-Roman',11);canvas.drawCentredString(W/2,H-80,'Angel L Ramos Rodríguez');canvas.drawCentredString(W/2,H-94,'Computer Science and Engineering Department');canvas.drawCentredString(W/2,H-108,'University of Puerto Rico');canvas.drawCentredString(W/2,H-122,'Mayagüez, Puerto Rico')
+            if a.repo_url:
+                label_text='GitHub repository: '
+                canvas.setFont('Times-Bold',11)
+                label_width=canvas.stringWidth(label_text,'Times-Bold',11)
+                url_width=canvas.stringWidth(a.repo_url,'Times-Roman',11)
+                x=(W-label_width-url_width)/2; y=H-143
+                canvas.drawString(x,y,label_text)
+                canvas.setFont('Times-Roman',11); canvas.setFillColor(colors.HexColor('#24466a'))
+                canvas.drawString(x+label_width,y,a.repo_url)
+                canvas.setStrokeColor(colors.HexColor('#24466a')); canvas.setLineWidth(.5)
+                canvas.line(x+label_width,y-1.5,x+label_width+url_width,y-1.5)
+                canvas.linkURL(a.repo_url,(x+label_width,y-3,x+label_width+url_width,y+11),relative=0,thickness=0)
+                canvas.setFillColor(colors.black)
+    doc.addPageTemplates([PageTemplate(id='first',frames=frames(165 if a.repo_url else 150),onPage=page,autoNextPageTemplate='other'),PageTemplate(id='other',frames=frames(43),onPage=page)])
     story=[]
     def P(s,style=body):story.append(Paragraph(s,style))
     def h(s):P(s,heading)
@@ -73,7 +86,7 @@ def main():
         P(title,cap); t=Table(data,colWidths=widths,repeatRows=1); t.setStyle(TableStyle([('FONTNAME',(0,0),(-1,0),'Times-Bold'),('FONTNAME',(0,1),(-1,-1),'Times-Roman'),('FONTSIZE',(0,0),(-1,-1),8.3),('LEADING',(0,0),(-1,-1),10),('BACKGROUND',(0,0),(-1,0),colors.HexColor('#e8e8e8')),('LINEBELOW',(0,0),(-1,0),.55,colors.black),('LINEBELOW',(0,-1),(-1,-1),.55,colors.black),('ALIGN',(1,0),(-1,-1),'RIGHT'),('LEFTPADDING',(0,0),(-1,-1),3),('RIGHTPADDING',(0,0),(-1,-1),3),('TOPPADDING',(0,0),(-1,-1),2.5),('BOTTOMPADDING',(0,0),(-1,-1),2.5)]));story.append(t);story.append(Spacer(1,9))
     scope='sequential and shared-memory' if info['local_only'] else 'sequential, shared-memory, distributed and hybrid'
     bestname={'Seq.':'the sequential implementation'}.get(label(best),('the fastest parallel configuration'))
-    P(f'Abstract— This project implements a coverage-guided mutation fuzzer for a synthetic pricing program with four intentional logic defects. The same target and mutation engine are used to compare {scope} execution. Experiments vary the input count, worker count and frequency of coverage sharing. At {largest:,} inputs, {bestname} completed the workload in {besttime:.3f} seconds compared with {base:.3f} seconds for sequential execution, corresponding to a speedup of {bestspeed:.2f}. Every measured campaign reached {"all" if allcov==40 else "at least"} {allcov} coverage points and found {"all" if allbugs==4 else "at least"} {allbugs} seeded defects. The study also examines duplicate inputs, synchronization cost and scaling. Results characterize the trade-off between parallel throughput and coordination on a controlled workload.',abstract)
+    P(f'Abstract: This project implements a coverage-guided mutation fuzzer for a synthetic pricing program with four intentional logic defects. The same target and mutation engine are used to compare {scope} execution. Experiments vary the input count, worker count and frequency of coverage sharing. At {largest:,} inputs, {bestname} completed the workload in {besttime:.3f} seconds compared with {base:.3f} seconds for sequential execution, corresponding to a speedup of {bestspeed:.2f}. Every measured campaign reached {"all" if allcov==40 else "at least"} {allcov} coverage points and found {"all" if allbugs==4 else "at least"} {allbugs} seeded defects. The study also examines duplicate inputs, synchronization cost and scaling. Results characterize the trade-off between parallel throughput and coordination on a controlled workload.',abstract)
     h('1. INTRODUCTION')
     P('Software testing attempts to expose incorrect behavior before a program is deployed. Conventional test cases are useful for known requirements, but manually specifying every combination of inputs becomes difficult as the input space grows. Fuzzing automates this exploration by repeatedly generating or modifying test inputs and executing a target. It can reveal unexpected behavior that is not covered by a small collection of hand-written tests.')
     P('The cost of executing a single test may be small, yet the accumulated cost of hundreds of thousands or millions of executions is substantial. Parallel computing offers an opportunity to divide these executions across available processing resources. However, the work is not entirely independent: a coverage-guided fuzzer uses information from previous executions to decide which inputs to retain and mutate. If workers never communicate, they may repeatedly explore similar behavior. If they communicate too often, coordination can reduce the performance advantage.')
@@ -113,7 +126,7 @@ def main():
     P('Quality metrics are the number of coverage points found, the number of distinct seeded defects discovered, and the duplicate fraction (N minus unique inputs, divided by N). The coverage trace records cumulative observations at synchronization boundaries. Coarse synchronization intervals therefore reduce the resolution of the trace; early coverage comparisons use the smallest interval.')
     sh('2.8 Reproducibility and validation')
     P('The implementation uses C for the target and worker loop, Python for orchestration and reporting, OpenMP for threads, and MPI4Py for rank communication. The code includes a configuration file, dependency list, build instructions, automated validation, raw data and plotting scripts. The target and inputs are generated entirely by the included code. The original trial records, coverage traces, system information and validation log are archived in the measurements directory.')
-    if a.repo_url:P('Source repository:<br/><link href="'+escape(a.repo_url)+'" color="#24466a">'+escape(a.repo_url)+'</link>',small)
+    if a.repo_url:P('<b>GitHub repository:</b><br/><link href="'+escape(a.repo_url)+'" color="#24466a">'+escape(a.repo_url)+'</link>',small)
     else:P('Source code is included in the accompanying project archive. A public repository link has not been established.')
     P('Validation checks all four individual seeded defects, a defect-free example, and 10,000 deterministic random inputs against the reference. A separate test checks mask and representative merging. Each measured architecture also runs a 10,003-input campaign twice and checks identical coverage, defect masks, input counts, duplicate counts and traces across replays.')
     pg();h('3. RESULTS');sh('3.1 Experimental environment')
